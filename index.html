@@ -4,203 +4,450 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Girl Therapy: Coming Soon</title>
-  <meta name="description" content="Girl Therapy is a therapy platform for women, launching soon. Text HI to (844) 752-0675 to join the waitlist.">
+  <meta name="description" content="Girl Therapy is a therapy platform for women, launching soon. Join the waitlist to be the first to know.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23FF66C4'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23FFECAD' font-family='Arial, sans-serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * { box-sizing: border-box; }
 
+    :root {
+      --pink: #FF66C4;
+      --orange: #FEB421;
+      --yellow: #FFECAD;
+      --cream: #FFF2E2;
+      --bg: #FFF9F5;
+      --ink: #2E1F28;
+      --ink-soft: #4A3F46;
+    }
+
     body {
       margin: 0;
       font-family: 'Hanken Grotesk', system-ui, sans-serif;
-      color: #fff;
-      background: #FF66C4;
+      color: var(--ink);
+      background: var(--bg);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    ::selection {
-      background: #FFECAD;
-      color: #2E1F28;
+    ::selection { background: var(--yellow); color: var(--ink); }
+
+    a { color: inherit; }
+
+    /* ===== Nav ===== */
+    .nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: clamp(18px, 3vw, 32px) clamp(20px, 5vw, 56px) 0;
     }
 
-    .hero {
-      min-height: 100vh;
-      min-height: 100dvh; /* accounts for mobile browser chrome */
+    .nav__logo { display: inline-flex; }
+    .nav__logo img { height: clamp(22px, 3vw, 30px); width: auto; display: block; }
+
+    .nav__links {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: clamp(18px, 3vw, 32px);
+    }
+
+    .nav__links a {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(14px, 1.6vw, 17px);
+      color: var(--pink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav__links a:hover { text-decoration: underline; }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+      padding: clamp(10px, 4vw, 20px) clamp(20px, 6vw, 56px) clamp(56px, 8vw, 88px);
       text-align: center;
-      padding: clamp(16px, 3vw, 36px) clamp(22px, 6vw, 56px);
-      background: #FF66C4;
-      position: relative;
-      overflow: hidden;
     }
 
     .hero__inner {
-      width: 100%;
       max-width: 900px;
-      position: relative;
-      z-index: 1;
+      margin: 0 auto;
+      padding-top: clamp(28px, 6vw, 56px);
     }
 
-    h1 {
-      margin: 0 auto;
+    .hero__headline {
+      margin: 0;
       font-family: 'Outfit', sans-serif;
       font-weight: 800;
-      font-size: clamp(44px, 8vw, 108px);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
+      font-size: clamp(44px, 9vw, 108px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
       color: #fff;
-      white-space: nowrap;
+      text-shadow: 0 10px 28px rgba(46, 31, 40, 0.18);
     }
 
-    h1 .highlight {
-      color: #FFECAD;
+    .hero__headline .accent {
+      color: var(--pink);
     }
 
-    .hero__sub {
-      margin: clamp(14px, 2vw, 22px) auto 0;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: clamp(16px, 1.8vw, 22px);
-      letter-spacing: -0.01em;
-      color: #FFF0F8;
-    }
+    .hero__headline .line { display: block; }
 
-    /* ===== CTA ===== */
-    .cta-wrap {
-      margin: clamp(22px, 3vw, 34px) auto 0;
-      max-width: 560px;
-    }
-
-    .cta-button,
-    .cta-plain {
+    .btn-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: #FFECAD;
-      color: #2E1F28;
       font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: clamp(17px, 2.2vw, 20px);
-      letter-spacing: -0.01em;
-      padding: 18px 30px;
+      font-weight: 700;
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: #fff;
+      background: var(--pink);
+      border: none;
       border-radius: 999px;
-      text-decoration: none;
-      box-shadow: 0 16px 34px -14px rgba(255, 236, 173, 0.9);
+      padding: 16px 34px;
+      cursor: pointer;
+      box-shadow: 0 16px 30px -14px rgba(255, 102, 196, 0.7);
       transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px -12px rgba(255, 102, 196, 0.8);
+    }
+
+    .hero .btn-pill { margin-top: clamp(26px, 4vw, 38px); }
+
+    /* ===== Ticker ===== */
+    .ticker {
+      background: var(--pink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: clamp(12px, 1.6vw, 18px) 0;
+    }
+
+    .ticker__track {
+      display: inline-flex;
+      width: max-content;
+      animation: ticker-scroll 32s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker__track { animation: none; }
+    }
+
+    .ticker__item {
+      font-family: 'Courier Prime', monospace;
+      font-size: clamp(13px, 1.6vw, 17px);
+      color: #fff;
+      padding: 0 clamp(20px, 2.6vw, 34px);
       white-space: nowrap;
     }
 
-    .cta-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 22px 40px -12px rgba(255, 236, 173, 0.95);
+    .ticker__item strong { font-weight: 700; }
+
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
-    .cta-plain {
-      cursor: default;
-      box-shadow: none;
+    /* ===== Intro module ===== */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: clamp(420px, 60vw, 560px);
     }
 
-    /* Mobile gets the tappable sms: link; desktop gets plain text */
-    .cta-mobile { display: none; }
-    .cta-desktop { display: inline-flex; }
-
-    @media (max-width: 680px) {
-      .cta-mobile { display: inline-flex; }
-      .cta-desktop { display: none; }
+    .intro__photo {
+      position: relative;
+      background: linear-gradient(180deg, #232642 0%, #e9794f 55%, #171722 100%);
     }
 
-    /* ===== Required SMS disclosure ===== */
-    .disclosure {
-      margin: 18px auto 0;
-      max-width: 520px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #FFF0F8;
-    }
-
-    .disclosure a {
+    .intro__content {
+      background: var(--orange);
       color: #fff;
-      text-decoration: underline;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: clamp(32px, 5vw, 64px);
+    }
+
+    .intro__logo { height: clamp(26px, 3vw, 34px); width: auto; display: block; margin-bottom: 4px; }
+
+    .intro__lede {
+      font-family: 'Hanken Grotesk', sans-serif;
       font-weight: 600;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.5;
+      margin: 0;
+      max-width: 46ch;
+    }
+
+    .intro__list {
+      list-style: none;
+      margin: 4px 0 8px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .intro__list li {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(14px, 1.6vw, 16px);
+    }
+
+    .intro__list li::before { content: "\2022  "; }
+
+    .intro .btn-pill { align-self: flex-start; background: #fff; color: var(--pink); }
+
+    @media (max-width: 760px) {
+      .intro { grid-template-columns: 1fr; }
+      .intro__photo { min-height: 260px; }
     }
 
     /* ===== Footer ===== */
     .site-footer {
-      margin: clamp(26px, 4vw, 40px) auto 0;
-      padding-top: clamp(16px, 3vw, 24px);
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-      max-width: 560px;
+      background: var(--bg);
+      text-align: center;
+      padding: 28px 20px 40px;
       font-size: 12.5px;
       line-height: 1.7;
-      color: #FFD7EC;
+      color: #9A8A93;
     }
 
-    .site-footer a {
-      color: #fff;
-      text-decoration: underline;
+    .site-footer a { text-decoration: underline; }
+    .site-footer p { margin: 4px 0; }
+
+    /* ===== Waitlist modal ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 31, 40, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
     }
 
-    .site-footer p {
-      margin: 4px 0;
+    .modal-overlay[hidden] { display: none; }
+
+    .modal {
+      position: relative;
+      background: var(--bg);
+      border-radius: 28px;
+      max-width: 440px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 40px);
+      box-shadow: 0 40px 80px -20px rgba(46, 31, 40, 0.4);
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 26px;
+      line-height: 1;
+      color: #9A8A93;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .modal h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 3.4vw, 28px);
+      letter-spacing: -0.02em;
+      color: var(--pink);
+      margin: 0 0 6px;
+    }
+
+    .modal__sub {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 0 0 22px;
+    }
+
+    .form__field { margin-bottom: 16px; }
+
+    .form__field input[type="tel"] {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 2px solid #F0DCE6;
+      font-size: 15px;
+      font-family: 'Hanken Grotesk', sans-serif;
+      outline: none;
+    }
+
+    .form__field input[type="tel"]:focus { border-color: var(--pink); }
+
+    .form__checkbox {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .form__checkbox input { margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--pink); }
+
+    .form__checkbox span {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .btn-pill--full { width: 100%; }
+
+    .form__status {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      display: none;
+    }
+
+    .form__status.is-visible { display: block; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
     }
   </style>
 </head>
 <body>
 
+  <header class="nav">
+    <a href="/" class="nav__logo">
+      <img src="assets/img/logo/girltherapy-pink.png" alt="Girl Therapy">
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/girls">girls</a>
+      <a href="therapists.html">therapists</a>
+    </nav>
+  </header>
+
   <section class="hero">
     <div class="hero__inner">
-
-      <h1>therapy is about to get a <span class="highlight">glow up</span></h1>
-
-      <p class="hero__sub">girl therapy is a new type of mental health platform designed for women. we're launching soon, and the waitlist gets first access. text HI to join.</p>
-
-      <p class="hero__sub">Join the waitlist to try it before anyone else</p>
-
-      <div class="cta-wrap">
-        <a class="cta-button cta-mobile" href="sms:+18447520675">Text HI to (844) 752-0675</a>
-        <span class="cta-plain cta-desktop">Text HI to (844) 752-0675</span>
-
-        <p class="disclosure">
-          By texting HI to (844) 752-0675, you agree to receive text messages from Girl Therapy (HJS Capital) about our waitlist and launch. Message frequency varies. Msg and data rates may apply. Reply STOP to cancel, HELP for help. Consent is not a condition of purchase.
-          <br><br>
-          <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a>
-        </p>
-      </div>
-
-      <footer class="site-footer">
-        <p>Girl Therapy is a dba of HJS Capital</p>
-        <p><a href="mailto:hi@girltherapy.co">hi@girltherapy.co</a></p>
-      </footer>
+      <h1 class="hero__headline">
+        <span class="line">therapy</span>
+        <span class="line">is getting a</span>
+        <span class="line accent">GLOW UP.</span>
+      </h1>
+      <button type="button" class="btn-pill" data-open-waitlist>join the waitlist</button>
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track" id="tickerTrack"></div>
+  </div>
+
+  <section class="intro">
+    <div class="intro__photo"></div>
+    <div class="intro__content">
+      <img src="assets/img/logo/girltherapy-white.png" class="intro__logo" alt="Girl Therapy">
+      <p class="intro__lede">why should talking to someone be a last resort? we took the 'ugh' out of talking to someone so that you stop the spiral when it starts.</p>
+      <ul class="intro__list">
+        <li>therapists vetted for the girls</li>
+        <li>personal female-first approach</li>
+        <li>free 15 minute consultation</li>
+        <li>$100 your first session</li>
+      </ul>
+      <button type="button" class="btn-pill" data-open-waitlist>talk to someone</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Girl Therapy is a dba of HJS Capital</p>
+    <p><a href="mailto:hi@girltherapy.co">hi@girltherapy.co</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></p>
+  </footer>
+
+  <div class="modal-overlay" id="waitlistOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="waitlistTitle">
+      <button class="modal__close" type="button" data-close-waitlist aria-label="Close">&times;</button>
+      <h2 id="waitlistTitle">girl therapy is almost live (!!!)</h2>
+      <p class="modal__sub">sign up to be the first to know</p>
+      <form class="form" data-placeholder-form data-form-type="waitlist" data-success-message="you're on the list! we'll text you soon 💛">
+        <div class="form__field">
+          <label for="waitlist-phone" class="sr-only">Phone number</label>
+          <input type="tel" id="waitlist-phone" name="phone" placeholder="your phone number" required autocomplete="tel">
+        </div>
+        <label class="form__checkbox">
+          <input type="checkbox" name="smsConsent" required>
+          <span>by joining the waitlist you agree to receive text messages from girl therapy. message frequency varies, but we promise no spam :) msg and data rates may apply. reply stop to cancel, help for help. consent is never a condition of purchase. we really just want to be friends.</span>
+        </label>
+        <button type="submit" class="btn-pill btn-pill--full">add me to waitlist</button>
+        <p class="form__status" role="status"></p>
+      </form>
+    </div>
+  </div>
+
   <script src="assets/js/main.js"></script>
   <script>
-    // ===== Keep the headline on one line at any viewport width =====
-    function fitHeadline() {
-      const h1 = document.querySelector('.hero h1');
-      const container = h1.closest('.hero__inner');
-      h1.style.fontSize = '';
-      requestAnimationFrame(() => {
-        let fontSize = parseFloat(getComputedStyle(h1).fontSize);
-        const minFontSize = 12;
-        while (h1.scrollWidth > container.clientWidth && fontSize > minFontSize) {
-          fontSize -= 1;
-          h1.style.fontSize = fontSize + 'px';
-        }
-      });
+    // ===== Scrolling ticker: build two identical copies for a seamless loop =====
+    const tickerQuestions = [
+      "no text back?",
+      "spiraling thoughts?",
+      "lost or confused?",
+      "scrolling makes you numb?",
+      "work burns you out?"
+    ];
+    const tickerTrack = document.getElementById('tickerTrack');
+    const itemsHTML = tickerQuestions
+      .map(q => `<span class="ticker__item">${q} <strong>talk to a girl therapist.</strong></span>`)
+      .join('');
+    tickerTrack.innerHTML = itemsHTML + itemsHTML;
+
+    // ===== Waitlist modal =====
+    const overlay = document.getElementById('waitlistOverlay');
+    const waitlistForm = overlay.querySelector('form');
+
+    function openWaitlist() {
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
     }
-    window.addEventListener('load', fitHeadline);
-    window.addEventListener('resize', fitHeadline);
+
+    function closeWaitlist() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-waitlist]').forEach((btn) => {
+      btn.addEventListener('click', openWaitlist);
+    });
+
+    document.querySelectorAll('[data-close-waitlist]').forEach((btn) => {
+      btn.addEventListener('click', closeWaitlist);
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeWaitlist();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !overlay.hidden) closeWaitlist();
+    });
+
+    waitlistForm.addEventListener('waitlist:success', () => {
+      setTimeout(closeWaitlist, 2500);
+    });
   </script>
 </body>
 </html>

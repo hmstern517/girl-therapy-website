@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girl Therapy: Coming Soon</title>
+  <meta name="description" content="Girl Therapy is a therapy platform for women, launching soon. Join the waitlist to be the first to know.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23FF66C4'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23FFECAD' font-family='Arial, sans-serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --pink: #FF66C4;
+      --orange: #FEB421;
+      --yellow: #FFECAD;
+      --bg: #FFF9F5;
+      --ink: #2E1F28;
+      --ink-soft: #4A3F46;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: clamp(18px, 3vw, 32px) clamp(20px, 5vw, 56px);
+    }
+
+    .nav__logo img { height: clamp(22px, 3vw, 30px); width: auto; display: block; }
+
+    .nav__links { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); }
+
+    .nav__links a {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(14px, 1.6vw, 17px);
+      color: var(--pink);
+      text-decoration: none;
+    }
+
+    .nav__links a:hover { text-decoration: underline; }
+
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+      padding: clamp(40px, 8vw, 88px) clamp(20px, 6vw, 56px);
+    }
+
+    .hero__inner { max-width: 640px; }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #fff;
+      text-shadow: 0 10px 28px rgba(46, 31, 40, 0.18);
+      margin: 0 0 16px;
+    }
+
+    .hero h1 .accent { color: var(--pink); }
+
+    .hero p {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: clamp(16px, 2vw, 19px);
+      color: #fff;
+      margin: 0;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 28px 20px 40px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #9A8A93;
+    }
+
+    .site-footer a { text-decoration: underline; }
+    .site-footer p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a href="/" class="nav__logo">
+      <img src="../assets/img/logo/girltherapy-pink.png" alt="Girl Therapy">
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/girls">girls</a>
+      <a href="/therapists.html">therapists</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero__inner">
+      <h1>something <span class="accent">cute</span> is coming here soon</h1>
+      <p>in the meantime, head back home to join the waitlist.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Girl Therapy is a dba of HJS Capital</p>
+    <p><a href="mailto:hi@girltherapy.co">hi@girltherapy.co</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></p>
+  </footer>
+
+</body>
+</html>
